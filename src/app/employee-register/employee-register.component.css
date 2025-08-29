@@ -1,0 +1,47 @@
+nav {
+    background-color: #234881;
+    height: 60px;
+    display: flex;
+    align-items: center;
+}
+
+.title {
+      font-family: inter;
+    font-size: 25px;
+    margin-left: 20px;
+    font-weight: 600;
+    color: #ffff;
+
+}
+
+.right_pipe {
+    font-family: Inter;
+    font-weight: 600;
+    font-style: Semi Bold;
+    font-size: 24px;
+    leading-trim: NONE;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    width: 240px;
+    height: 55px;
+    background-color: #D9D9D9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.text-danger {
+    color: red;
+}
+
+.submit {
+    background-color: #234881;
+    color: white;
+    width: 200px;
+}
+
+.reset {
+    background-color: #D9D9D9;
+    width: 200px;
+}

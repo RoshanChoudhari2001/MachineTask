@@ -1,0 +1,96 @@
+<div class="main">
+    <nav>
+        <span class="title">ADD EMPLOYEE</span>
+    </nav>
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between">
+            <span style="font-size: 32px;">
+                Basic Information
+            </span>
+            <span class="right_pipe">
+                <!-- <input type="text" value=""> -->
+                {{form.value?.firstname | employeeCode :form.value?.lastname}}
+            </span>
+        </div>
+
+        <form [formGroup]="form">
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="firstname">First Name*</label>
+                    <input type="tesxt" class="form-control" id="firstname" formControlName="firstname">
+                    <div *ngIf="form.get('firstname')?.touched && form.get('firstname')?.errors" class="text-danger">
+                        First Name is required.
+                    </div>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="lastname">Lastn Name*</label>
+                    <input type="text" class="form-control" id="lastname" formControlName="lastname">
+                    <div *ngIf="form.get('lastname')?.touched && form.get('lastname')?.errors" class="text-danger">
+                        Last Name is required.
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="Email">Email*</label>
+                    <input type="email" class="form-control" id="Email" formControlName="email">
+                    <div *ngIf="form.get('email')?.touched && form.get('email')?.errors" class="text-danger">
+                        Email is required.
+                    </div>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="phonenumber">Phone Number*</label>
+                    <input type="number" class="form-control" id="phonenumber" formControlName="phoneNumber">
+                    <div *ngIf="form.get('phoneNumber')?.touched && form.get('phoneNumber')?.errors"
+                        class="text-danger">
+                        Phone Number is required.
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="birth_date">Birth Date*</label>
+                    <input type="date" class="form-control" id="birth_date" formControlName="birthDate">
+                    <div *ngIf="form.get('birthDate')?.touched && form.get('birthDate')?.errors" class="text-danger">
+                        Birth Date is required.
+                    </div>
+
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="Joining_date">Joining Date*</label>
+                    <input type="date" class="form-control" id="Joining_date" formControlName="JoiningDate">
+                    <div *ngIf="form.get('JoiningDate')?.touched && form.get('JoiningDate')?.errors?.['required']"
+                        class="text-danger">
+                        Joining Date is required.
+                    </div>
+                    <div *ngIf="form.get('JoiningDate')?.hasError('invalidJoining')" class="text-danger">
+                        Joining Date must be after birth date
+                    </div>
+                    <div *ngIf="form.get('JoiningDate')?.hasError('invalidAge')" class="text-danger">
+                        Employee must be at least 23 years old </div>
+                </div>
+            </div>
+        </form>
+
+        <!-- department section -->
+        <app-department (DepartmentData)="getDepartmentData($event)"></app-department>
+
+        <!-- Skills Section -->
+        <h3>Skills *</h3>
+        <app-skills (SkillSDAta)="onSkillsChange($event)"></app-skills>
+
+        <div class="mt-4">
+            <button class="btn btn submit mr-2" (click)="submit()" [disabled]="!form.valid">
+                Submit
+            </button>
+
+            <button class="btn btn reset" (click)="reset()">
+                Reset
+            </button>
+
+        </div>
+    </div>
+
+</div>

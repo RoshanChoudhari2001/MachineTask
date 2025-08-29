@@ -1,0 +1,41 @@
+<div class="backgorund">
+    <p>Skill at least one is required</p>
+
+    <div class="row d-flex ">
+        <div class="col-md-6">
+            <div class="d-flex flex-column mb-2">
+                <label for="skillSelect">Select Skill</label>
+                <select id="skillSelect" class="form-select" [(ngModel)]="SelectedName">
+                    <option *ngFor="let item of skillList" [value]="item?.name">{{item?.name}}</option>
+                </select>
+            </div>
+
+            <div class="d-flex flex-column mb-2">
+                <label for="notes">Additional Notes</label>
+                <textarea id="notes" [(ngModel)]="SelectedNotes" rows="4" cols="50"></textarea>
+            </div>
+
+            <button type="button" (click)="addOrUpdateSkill()">
+                {{ editIndex !== null ? 'Update' : 'Add' }}
+            </button>
+        </div>
+
+        <div class="col-md-6" [formGroup]="skillform">
+            <div formArrayName="skills">
+                <div *ngFor="let skillGroup of skillarray.controls; let i = index" [formGroupName]="i"
+                    class="skillList mb-3 d-flex justify-content-between">
+                    <div class="d-flex align-items-center">
+                        <strong>{{ skillGroup.value.skill }}</strong>
+                    </div>
+                    <div style="gap: 10px; display: flex;">
+                        <button type="button" (click)="editSkill(i)">Edit</button>
+                        <button type="button" class="delete" (click)="removeskill(i)"
+                            [disabled]="skillarray.length === 1">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

@@ -1,0 +1,32 @@
+<p>Department *</p>
+<div class="d-flex">
+  <div class="mb-3" *ngFor="let department of departments">
+    <label>
+      <input
+        type="radio"
+        name="department"
+        [checked]="department.checked"
+        (change)="onDepartmentSelect(department)"
+      />
+      {{ department.name }}
+    </label>
+
+    <div class="ml-4 mt-2" *ngIf="department.checked && department.hasSub">
+      <div *ngFor="let sub of department.Subdepartment">
+        <label>
+          <input
+            type="checkbox"
+            [checked]="sub.checked"
+            (change)="onSubDepartmentToggle(department, sub)"
+          />
+          {{ sub.name }}
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Optional: Validation Message -->
+<div class="text-danger" *ngIf="showValidationError">
+  Please select a department and at least one subdepartment (if available).
+</div>
